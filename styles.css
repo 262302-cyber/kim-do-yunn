@@ -1,0 +1,53 @@
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#edf3ff;font-family:Arial,"Malgun Gothic",sans-serif}
+button,select{font:inherit;cursor:pointer}button:disabled{opacity:.48;cursor:not-allowed}.hint{font-size:11px;color:#8fa5c2;line-height:1.6;margin-top:8px}
+.app{display:flex;min-height:100vh}
+.sidebar{width:230px;flex-shrink:0;background:#111c2e;border-right:1px solid #263850;padding:24px 15px;display:flex;flex-direction:column}
+.logo{font-size:19px;font-weight:800;color:#55d9ff;padding:8px 7px 40px}
+.logo span{color:white}
+.section-label{font-size:10px;color:#637c9e;letter-spacing:2px;margin:15px 10px}
+.nav{width:100%;border:0;background:transparent;color:#9bacc5;padding:14px 12px;text-align:left;border-radius:9px;margin:3px 0;font-size:13px}
+.nav:hover,.nav.active{background:#1d3654;color:#57d9ff}
+.device{margin-top:auto;background:#192b42;padding:14px;border-radius:10px;font-size:11px;color:#a8bbd4;line-height:2}
+main{flex:1;min-width:0;padding:28px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+header small{font-size:10px;color:#6683a8;letter-spacing:2px}
+h1{font-size:25px;margin:8px 0}
+.online{font-size:10px;color:#48dca5}
+.page{display:none}
+.page.active{display:block;animation:fade .2s}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.hero{background:linear-gradient(115deg,#183e63,#162743);border:1px solid #2e5275;border-radius:15px;padding:27px;display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}
+.hero small{color:#59d9ff;letter-spacing:2px;font-size:10px}
+.hero h2{font-size:22px;margin:12px 0}
+.hero p{color:#9bb0ca;font-size:12px}
+.primary{background:#168fbd;color:white;border:0;border-radius:8px;padding:12px 17px;font-size:12px;font-weight:bold}
+.primary:hover{background:#24b5e4}
+.secondary{background:#233750;color:#c8d8ec;border:1px solid #39516e;border-radius:8px;padding:12px 17px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}
+.stat,.panel{background:#131f32;border:1px solid #293a53;border-radius:12px;padding:18px}
+.stat small{font-size:11px;color:#93a9c6}
+.stat strong{display:block;font-size:24px;color:#58d9ff;margin:13px 0;word-break:break-word}
+.stat span{font-size:10px;color:#647f9e}
+.panel{margin-bottom:18px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}
+h3{font-size:14px;margin:0 0 7px}
+.panel p{font-size:12px;color:#8fa5c2;line-height:1.6}
+.tag{font-size:10px;color:#48dba7;background:#183a35;border-radius:20px;padding:8px 12px}
+.chart-label{font-size:10px;letter-spacing:1px;color:#8ba1be;margin:18px 0 8px}
+canvas{display:block;width:100%;height:190px;background:#0b1627;border-radius:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;color:#a4b7d0;font-size:12px;margin:18px 0 8px}
+select{width:100%;background:#0c1728;color:white;border:1px solid #354963;padding:13px;border-radius:8px}
+input[type=range]{width:100%;accent-color:#55d9ff}
+.buttons{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.result{background:#0c192b;padding:15px;border-radius:9px;color:#a8bad3;font-size:12px;line-height:1.9;margin-top:16px;overflow-wrap:anywhere}
+.metric{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid #293a53;font-size:12px}
+.metric span{color:#9aafc9}
+.metric b{color:#57d9ff;text-align:right}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:11px}
+.blue{color:#55d9ff}.orange{color:#f4a65b}.green{color:#47dba5}
+footer{text-align:center;color:#607795;font-size:10px;padding:25px;letter-spacing:1px}
+button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:850px){.sidebar{width:185px}.stats{grid-template-columns:repeat(2,1fr)}main{padding:18px}}
+@media(max-width:560px){.sidebar{width:62px;padding:13px 5px}.logo{font-size:0;padding:10px 0 35px}.logo:first-letter{font-size:23px}.section-label,.device{display:none}.nav{font-size:0;text-align:center;padding:15px 2px}.nav:first-letter{font-size:19px}main{padding:12px}.hero{display:block}.hero button{margin-top:12px}.grid2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat{padding:12px}.stat strong{font-size:19px}header{align-items:flex-start}.online{font-size:9px;margin-top:8px}}

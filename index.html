@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuroClean EEG</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="logo">◉ NEURO<span>CLEAN</span></div>
+<div class="section-label">WORKSPACE</div>
+<button class="nav active" data-page="dashboard">▦　대시보드</button>
+<button class="nav" data-page="analysis">〰　신호 분석</button>
+<button class="nav" data-page="filter">◈　디지털 필터</button>
+<button class="nav" data-page="performance">▤　성능 평가</button>
+<div class="section-label">SYSTEM</div>
+<button class="nav" data-page="system">⚙　시스템 정보</button>
+<div class="device">● 시스템 정상 작동<br><b>Virtual EEG Device</b></div>
+</aside>
+
+<main>
+<header>
+<div><small>NEUROCLEAN / EEG ANALYSIS</small><h1 id="pageTitle">대시보드</h1></div>
+<span class="online" id="connection">● SYSTEM ONLINE</span>
+</header>
+
+<section class="page active" id="dashboard">
+<div class="hero">
+<div><small>EEG MONITORING SYSTEM</small><h2>웨어러블 뇌파 신호 모니터링</h2><p>디지털 신호 처리 기반 잡음 제거 프로그램</p></div>
+<button class="primary" id="newData">＋ 새 데이터 생성</button>
+</div>
+<div class="stats">
+<div class="stat"><small>샘플링 주파수</small><strong>256 Hz</strong><span>SAMPLING RATE</span></div>
+<div class="stat"><small>데이터 길이</small><strong>8 SEC</strong><span>DURATION</span></div>
+<div class="stat"><small>전체 샘플</small><strong id="sampleCount">2,048</strong><span>TOTAL SAMPLES</span></div>
+<div class="stat"><small>필터 상태</small><strong id="filterState">대기 중</strong><span>PROCESS STATUS</span></div>
+</div>
+<div class="panel">
+<div class="panel-head"><div><h3>EEG SIGNAL MONITOR</h3><p>원본 신호와 필터링 신호 비교</p></div><span class="tag">SIMULATION</span></div>
+<div class="chart-label">RAW EEG SIGNAL</div><canvas id="rawChart"></canvas>
+<div class="chart-label">FILTERED EEG SIGNAL · TIME DOMAIN</div><canvas id="cleanChart"></canvas>
+<div class="chart-label">RAW EEG · FREQUENCY DOMAIN (POWER SPECTRUM)</div><canvas id="rawSpectrum"></canvas>
+<div class="chart-label">FILTERED EEG · FREQUENCY DOMAIN (POWER SPECTRUM)</div><canvas id="cleanSpectrum"></canvas>
+<div class="buttons">
+<button class="primary" id="startMonitor">측정 시작</button>
+<button class="secondary" id="stopMonitor">측정 중지</button>
+</div>
+<div class="result" id="monitorStatus">측정 대기 중</div>
+</div>
+<div class="grid2">
+<div class="panel"><h3>FILTER CONTROL</h3><p>디지털 필터 설정 및 잡음 제거</p><button class="primary" data-go="filter">필터 설정 열기 →</button></div>
+<div class="panel"><h3>PERFORMANCE</h3><p>필터링 결과의 오차와 개선 정도 확인</p><button class="primary" data-go="performance">성능 평가 열기 →</button></div>
+</div>
+</section>
+
+<section class="page" id="analysis">
+<div class="panel">
+<div class="panel-head"><div><h3>SIGNAL ANALYSIS</h3><p>원본 신호와 처리된 신호 비교</p></div><button class="primary" id="runAnalysis">분석 실행</button></div>
+<div class="chart-label">TIME DOMAIN · 시간에 따른 신호 변화</div>
+<canvas id="compareChart"></canvas>
+<div class="legend"><span class="blue">● 원본 신호</span><span class="orange">● 기준 신호</span><span class="green">● 필터링 신호</span></div>
+<div class="chart-label">FREQUENCY DOMAIN · 주파수별 신호 크기</div>
+<canvas id="compareSpectrum"></canvas>
+<div class="legend"><span class="blue">● 원본 신호</span><span class="orange">● 기준 신호</span><span class="green">● 필터링 신호</span></div>
+<div class="result" id="analysisResult">필터 적용 후 분석을 실행하세요.</div>
+</div>
+<div class="panel">
+<h3>분석 기준</h3>
+<div class="metric"><span>샘플링 주파수</span><b>256 Hz</b></div>
+<div class="metric"><span>분석 데이터 수</span><b>2,048개</b></div>
+<div class="metric"><span>분석 시간</span><b>8초</b></div>
+</div>
+</section>
+
+<section class="page" id="filter">
+<div class="panel">
+<h3>DIGITAL FILTER SETTINGS</h3><p>필터 종류와 잡음 조건을 설정할 수 있습니다.</p>
+<label for="filterMode">필터 알고리즘</label>
+<select id="filterMode">
+<option value="band">대역 통과 필터 (1~40Hz)</option>
+<option value="notch">노치 필터</option>
+<option value="low">저역 통과 필터</option>
+<option value="high">고역 통과 필터</option>
+<option value="both">대역 통과 + 노치 필터</option>
+</select>
+<label for="powerFreq">전원 잡음 주파수</label>
+<select id="powerFreq"><option value="50">50Hz</option><option value="60">60Hz</option></select>
+<label for="noiseLevel">잡음 강도 <b id="noiseText">50%</b></label>
+<input type="range" id="noiseLevel" min="0" max="100" value="50">
+<div class="buttons">
+<button class="primary" id="applyFilter">필터 적용하기</button>
+<button class="secondary" id="resetFilter">초기화</button>
+</div>
+</div>
+<div class="panel">
+<h3>FILTERING OUTPUT</h3><p>필터링 전후 신호 비교</p>
+<div class="chart-label">TIME DOMAIN · 시간 영역</div>
+<canvas id="filterChart"></canvas>
+<div class="legend"><span class="blue">● 원본 신호</span><span class="green">● 필터링 신호</span></div>
+<div class="chart-label">FREQUENCY DOMAIN · 주파수 영역 (0~80Hz)</div>
+<canvas id="filterSpectrum"></canvas>
+<div class="legend"><span class="blue">● 원본 신호</span><span class="green">● 필터링 신호</span></div>
+<div class="result" id="filterResult">필터 적용 대기 중</div>
+</div>
+</section>
+
+<section class="page" id="performance">
+<div class="stats">
+<div class="stat"><small>필터링 전 RMSE</small><strong id="beforeRMSE">-</strong><span>RAW ERROR</span></div>
+<div class="stat"><small>필터링 후 RMSE</small><strong id="afterRMSE">-</strong><span>FILTERED ERROR</span></div>
+<div class="stat"><small>오차 변화율</small><strong id="errorRate">-</strong><span>ERROR CHANGE</span></div>
+<div class="stat"><small>처리 상태</small><strong id="evaluationState">대기</strong><span>STATUS</span></div>
+</div>
+<div class="panel"><h3>PERFORMANCE REPORT</h3><div class="result" id="performanceReport">필터를 적용하면 평가 결과가 표시됩니다.</div></div>
+<div class="panel"><h3>DATA EXPORT</h3><p>실험 데이터를 CSV 파일로 저장합니다.</p><button class="primary" id="downloadCSV">↓ CSV 다운로드</button></div>
+</section>
+
+<section class="page" id="system">
+<div class="panel">
+<h3>SYSTEM INFORMATION</h3>
+<div class="metric"><span>프로그램 이름</span><b>NeuroClean EEG</b></div>
+<div class="metric"><span>프로그램 버전</span><b>1.0.0</b></div>
+<div class="metric"><span>데이터 처리 방식</span><b>Digital Signal Processing</b></div>
+<div class="metric"><span>샘플링 주파수</span><b>256 Hz</b></div>
+<div class="metric"><span>데이터 길이</span><b>8 seconds</b></div>
+<div class="metric"><span>전체 데이터 수</span><b>2,048 samples</b></div>
+<div class="metric"><span>연결 장치</span><b>Virtual EEG Device</b></div>
+<div class="result">이 프로그램은 실제 웨어러블 장치가 아닌 가상 뇌파 데이터를 생성하여 디지털 필터링 과정을 실험하는 시뮬레이션 프로그램입니다.</div>
+</div>
+</section>
+<footer>NEUROCLEAN EEG · DIGITAL SIGNAL PROCESSING PROJECT</footer>
+</main>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
